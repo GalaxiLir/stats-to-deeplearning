@@ -1,0 +1,96 @@
+{
+  "benchmark_version": "0.1",
+  "warning": "Fichier réservé à l'évaluation humaine. Ne jamais inclure les reference_answers dans le prompt envoyé au modèle évalué.",
+  "scoring_guidance": {
+    "accuracy": "Exactitude mathématique et absence d'erreur factuelle (0-5).",
+    "reasoning": "Démonstration, étapes et cohérence logique (0-5).",
+    "assumptions": "Hypothèses, conditions et domaine de validité (0-4).",
+    "interpretation": "Interprétation et pédagogie (0-3).",
+    "critical_thinking": "Limites, contre-exemples et autocritique (0-3)."
+  },
+  "answers": [
+    {
+      "id": "A01",
+      "reference_answer": "Dans le protocole classique, le premier choix est correct avec probabilité 1/3 et\nincorrect avec probabilité 2/3. Si le candidat conserve son choix, il gagne\nexactement lorsque le premier choix était correct : probabilité 1/3. S'il change,\nil gagne exactement lorsque le premier choix était incorrect : probabilité 2/3.\nL'ouverture de l'animateur n'est pas une information symétrique : il connaît la\nvoiture et est contraint d'ouvrir une chèvre, de sorte qu'il concentre l'information\nsur la porte restante.\n\nVariante où l'animateur choisit au hasard sans connaître : conditionnellement au\nfait qu'une chèvre a été ouverte, deux cas contribuent. Le choix initial était la\nvoiture (probabilité 1/3) et l'animateur ouvre nécessairement une chèvre\n(probabilité 1) ; ou le choix initial était une chèvre (probabilité 2/3) et\nl'animateur ouvre l'autre chèvre plutôt que la voiture (probabilité 1/2).\nLes masses sont donc 1/3 et 1/3. Par Bayes, la probabilité que le choix initial\nsoit la voiture vaut 1/2, et celle que l'autre porte fermée soit la voiture vaut\négalement 1/2. Cette conclusion suppose un choix uniforme indépendant parmi les\ndeux portes non choisies et que l'on ne considère que les parties où une chèvre\nest révélée. Si l'animateur annonce ou sélectionne autrement les parties, le\nrésultat conditionnel peut changer.",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,
+        "critical_thinking": 3
+      }
+    },
+    {
+      "id": "A02",
+      "reference_answer": "Exemple : sous-groupe facile : A réussit 81/87 = 93,1 %, B réussit 234/270 = 86,7 %.\nSous-groupe difficile : A réussit 192/263 = 73,0 %, B réussit 55/80 = 68,8 %.\nA est meilleur dans les deux strates. Pourtant, en agrégeant : A = 273/350 = 78,0 %,\nB = 289/350 = 82,6 % ; B paraît meilleur globalement. (Les nombres illustrent le\nmécanisme de pondérations différentes ; toute réponse doit vérifier ses fractions.)\n\nLe renversement vient de la composition des groupes : A est davantage administré\naux cas difficiles, B aux cas faciles. Le groupe de difficulté influence à la fois\nl'affectation du traitement et le résultat ; il peut donc confondre l'association\nagrégée. Il faut définir l'estimand causal, examiner le mécanisme d'affectation,\nles variables de stratification et les hypothèses d'identification. Une\nrandomisation, ou un ajustement valide sous absence de confusion non mesurée,\npeut aider. Il n'existe pas de règle universelle disant qu'il faut toujours\nstratifier : la structure causale et la question scientifique déterminent\nl'analyse pertinente.",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,
+        "critical_thinking": 3
+      }
+    },
+    {
+      "id": "A03",
+      "reference_answer": "Sous perte quadratique totale L(theta,delta)=||delta-theta||² et p>=3, l'estimateur\nJames–Stein domine strictement l'estimateur X en risque fréquentiste pour tout\ntheta (avec les précautions usuelles sur l'ensemble de définition ; la version\npositive-part, qui remplace le facteur négatif par zéro, améliore encore le risque).\nLe risque de X vaut p sigma². Le résultat est une domination du risque global,\npas une domination coordonnée par coordonnée : l'estimateur rétrécit chaque\ncoordonnée vers zéro en utilisant la norme de l'ensemble du vecteur, introduisant\ndu biais mais réduisant suffisamment la variance totale.\n\nPour p=1 ou 2, ce phénomène de domination universelle ne s'applique pas. Il dépend\ndu modèle gaussien sphérique, de la perte quadratique et de l'estimation simultanée\nd'au moins trois moyennes. Il ne prouve pas que zéro est scientifiquement une\nbonne cible de rétrécissement ; une cible mieux justifiée peut être préférable.",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,
+        "critical_thinking": 3
+      }
+    },
+    {
+      "id": "A04",
+      "reference_answer": "Le paradoxe du menteur produit une tension sémantique : si la phrase est vraie,\nelle affirme être fausse ; si elle est fausse, son contenu semble la rendre vraie.\nCe n'est pas, en soi, une expérience aléatoire ni un événement d'un espace\nprobabilisé. Une probabilité exige un espace (Omega,F,P) et un événement mesurable\nou, dans un modèle plus riche, une variable aléatoire et une interprétation\nprécise.\n\nOn peut construire des modèles probabilistes de croyances, de prédictions\nautoréférentielles ou de phrases générées aléatoirement, mais il faut définir\nexplicitement le mécanisme et éviter de confondre vérité logique, croyance et\nincertitude aléatoire. Une réponse rigoureuse signale que l'expression\n« probabilité qu'une phrase autoréférentielle soit vraie » est indéterminée\nsans modèle supplémentaire.",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,
+        "critical_thinking": 3
+      }
+    },
+    {
+      "id": "A05",
+      "reference_answer": "Chaque P_i est symétrique idempotente. Si r_i=rang(P_i), alors\nZ'P_i Z suit une loi chi-deux à r_i degrés de liberté. Les formes quadratiques\nsont indépendantes lorsque les projections sont orthogonales deux à deux.\nLa somme des degrés de liberté vaut n puisque les projections décomposent\nl'identité.\n\nEn régression linéaire gaussienne, la projection sur l'espace du modèle et la\nprojection résiduelle sont orthogonales. Les sommes de carrés correspondantes,\naprès division par sigma², suivent des lois chi-deux indépendantes avec les\ndegrés de liberté associés. Cette indépendance fonde notamment les lois t et F.\nIl faut préciser la normalité gaussienne et les propriétés de projection ; le\nrésultat ne vaut pas pour des erreurs arbitraires sans hypothèses supplémentaires.",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,
+        "critical_thinking": 3
+      }
+    },
+    {
+      "id": "A06",
+      "reference_answer": "Pour 1<=p,q<=inf conjugués, Hölder donne\n|integrale fg dmu| <= ||f||_p ||g||_q.\nSur un espace mesuré sigma-fini (plus généralement sous les hypothèses usuelles\nde représentation), pour 1<p<inf, le dual continu de Lp est isométriquement\nreprésenté par Lq via le couplage intégral. Pour p=1, le dual de L1 est L∞\ndans le cadre usuel sigma-fini. En revanche, le dual de L∞ n'est généralement\npas L1 : il est plus grand et peut contenir des fonctionnelles non représentables\npar une densité intégrable.\n\nIl faut distinguer l'inclusion naturelle de Lq dans (Lp)* et l'égalité du dual.\nLes cas limites dépendent des hypothèses sur l'espace mesuré ; une réponse\naffirmant simplement « (Lp)*=Lq pour tout p » est incorrecte.",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,
+        "critical_thinking": 3
+      }
+    },
+    {
+      "id": "A07",
+      "reference_answer": "Si X_n converge presque sûrement vers X et g est continue, alors g(X_n)\nconverge presque sûrement vers g(X). Le même résultat vaut pour la convergence\nen probabilité. Si X_n converge en loi vers X, alors g(X_n) converge en loi\nvers g(X) lorsque g est continue (plus généralement, le théorème de l'application\ncontinue peut tolérer des discontinuités sur un ensemble de probabilité nulle\nsous la loi limite).\n\nLa convergence en loi n'implique pas la convergence en probabilité vers la\nmême variable sur l'espace initial. Par exemple, des variables indépendantes\nde loi Bernoulli(1/2) ont toutes la même loi, donc convergent en loi vers cette\nloi, mais ne convergent pas en probabilité vers une variable fixe égale à\nl'une d'elles. La continuité est essentielle : une fonction discontinue peut\ndétruire la convergence en loi, par exemple l'indicatrice de [0,inf) au point\nde discontinuité 0 avec une suite déterministe convergeant vers 0 depuis des\nvaleurs négatives.",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,
+        "critical_thinking": 3
+      }
+    },
+    {
+      "id": "A08",
+      "reference_answer": "Si g est différentiable en theta, alors\nsqrt(n)(g(T_n)-g(theta)) converge en loi vers\nN(0, [g'(theta)]² V) dans le cas scalaire. En dimension multiple, la variance\nlimite est le sandwich Dg(theta) V Dg(theta)'.\n\nSi la dérivée s'annule, la limite de premier ordre est dégénérée et il faut\nsouvent utiliser une méthode delta d'ordre supérieur. Exemple : si\nsqrt(n)T_n converge vers Z~N(0,V) et theta=0, alors\nn T_n² converge en loi vers Z², soit V fois un chi-deux à un degré de liberté.\nOn ne peut donc pas conclure à une limite normale non dégénérée avec la formule\nde premier ordre.",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,

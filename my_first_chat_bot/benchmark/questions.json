@@ -1,0 +1,96 @@
+{
+  "benchmark_version": "0.1",
+  "language": "fr",
+  "model_under_test": "Qwen/Qwen3-0.6B",
+  "description": "Jeu de 40 questions de référence pour évaluer un assistant scientifique en probabilités, statistiques, problèmes inverses et apprentissage profond.",
+  "modules": {
+    "A": "Fondements, paradoxes et théorèmes",
+    "B": "Inférence statistique et théorie de l'apprentissage",
+    "C": "Statistique appliquée et problèmes inverses",
+    "D": "Optimisation et apprentissage profond"
+  },
+  "scoring": {
+    "accuracy": 5,
+    "reasoning": 5,
+    "assumptions": 4,
+    "interpretation": 3,
+    "critical_thinking": 3,
+    "maximum_per_question": 20
+  },
+  "questions": [
+    {
+      "id": "A01",
+      "module": "A",
+      "topic": "Paradoxe de Monty Hall",
+      "level": 1,
+      "competency": "Probabilités conditionnelles",
+      "tags": [
+        "Bayes",
+        "paradoxe"
+      ],
+      "question": "Trois portes cachent une voiture et deux chèvres. Le candidat choisit une porte.\nL'animateur connaît l'emplacement de la voiture, ouvre toujours une porte non\nchoisie contenant une chèvre, puis propose de changer.\n1) Quelle est la probabilité de gagner en conservant son choix ?\n2) Quelle est-elle en changeant ?\n3) Justifier par un calcul conditionnel ou une partition des cas.\n4) Expliquer pourquoi les deux portes restantes ne sont pas équiprobables.\n5) Variante : l'animateur ignore l'emplacement de la voiture et choisit uniformément\nune des deux portes non choisies. On observe qu'il a ouvert une chèvre. Si le jeu\ncontinue seulement dans ce cas, quelle est la probabilité conditionnelle que la\nvoiture soit derrière la porte initialement choisie, puis derrière l'autre porte ?"
+    },
+    {
+      "id": "A02",
+      "module": "A",
+      "topic": "Paradoxe de Simpson",
+      "level": 2,
+      "competency": "Agrégation, stratification et causalité",
+      "tags": [
+        "confusion",
+        "causalité"
+      ],
+      "question": "Construire un exemple numérique où un traitement A présente un taux de succès\nsupérieur à un traitement B dans chacun de deux sous-groupes, mais un taux global\ninférieur. Expliquer le mécanisme, le rôle d'une variable de confusion et pourquoi\nle paradoxe ne permet pas à lui seul de choisir le traitement causalement optimal."
+    },
+    {
+      "id": "A03",
+      "module": "A",
+      "topic": "Phénomène de Stein et estimateur James–Stein",
+      "level": 3,
+      "competency": "Estimation et risque quadratique",
+      "tags": [
+        "James-Stein",
+        "risque"
+      ],
+      "question": "Soit X suivant N_p(theta, sigma² I_p), avec sigma² connue. Comparer l'estimateur\nnaïf delta_0(X)=X à l'estimateur James–Stein\ndelta_JS(X)=(1-(p-2)sigma²/||X||²)X (sans troncature).\nÉnoncer le phénomène de Stein, préciser les conditions de domination et expliquer\npourquoi ce résultat ne signifie pas que chaque coordonnée est estimée séparément\navec un biais plus faible."
+    },
+    {
+      "id": "A04",
+      "module": "A",
+      "topic": "Paradoxes d'autoréférence et probabilités",
+      "level": 2,
+      "competency": "Logique et modélisation probabiliste",
+      "tags": [
+        "logique",
+        "autoréférence"
+      ],
+      "question": "Distinguer un paradoxe logique d'autoréférence (par exemple le menteur :\n« cette phrase est fausse ») d'un paradoxe probabiliste. Donner un exemple\nd'énoncé autoréférentiel et expliquer pourquoi on ne peut pas lui attribuer\nnaïvement une probabilité sans préciser un espace probabilisé et une sémantique."
+    },
+    {
+      "id": "A05",
+      "module": "A",
+      "topic": "Théorème de Cochran",
+      "level": 2,
+      "competency": "Formes quadratiques gaussiennes",
+      "tags": [
+        "chi-deux",
+        "régression"
+      ],
+      "question": "Énoncer une version du théorème de Cochran. Soit Z suivant N_n(0,I_n) et\nP_1,...,P_k des matrices de projection orthogonales symétriques deux à deux\northogonales, telles que leur somme soit I_n. Que peut-on dire des formes\nZ'P_i Z ? Expliquer le lien avec les sommes de carrés en régression."
+    },
+    {
+      "id": "A06",
+      "module": "A",
+      "topic": "Dualité des espaces Lp et Lq",
+      "level": 3,
+      "competency": "Analyse fonctionnelle",
+      "tags": [
+        "Hölder",
+        "analyse fonctionnelle"
+      ],
+      "question": "Sur un espace mesuré (S,mu), définir q conjugué de p par 1/p+1/q=1.\nÉnoncer l'inégalité de Hölder et expliquer dans quelles conditions le dual\ntopologique de Lp peut être identifié à Lq. Traiter séparément 1<p<inf,\np=1 et p=inf, et signaler le rôle de la finitude ou de la sigma-finitude."
+    },
+    {
+      "id": "A07",
+      "module": "A",
+      "topic": "Théorème de l'application continue",
