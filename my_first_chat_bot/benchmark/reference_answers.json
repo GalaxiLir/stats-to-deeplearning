@@ -94,3 +94,360 @@
         "reasoning": 5,
         "assumptions": 4,
         "interpretation": 3,
+        "critical_thinking": 3
+      }
+    },
+    {
+      "id": "A09",
+      "reference_answer": "Pour des variables indépendantes X_i dans [a_i,b_i],\nP(sum_i(X_i-E X_i)>=t) <= exp(-2t²/sum_i(b_i-a_i)²).\nUne borne bilatérale ajoute un facteur 2. Pour des variables i.i.d. dans [0,1],\nP(|Xbar-E X|>=epsilon) <= 2 exp(-2n epsilon²).\n\nHoeffding n'utilise que les bornes. Bernstein peut donner une décroissance\nplus fine lorsque la variance est faible : une forme courante est\nP(|Xbar-E X|>=epsilon) <= 2 exp[-n epsilon²/(2 sigma²+(2/3)M epsilon)]\npour des variables centrées bornées en valeur absolue par M, avec conventions\nde constantes selon l'énoncé. Il faut donc connaître ou borner la variance\net les amplitudes. Les constantes exactes dépendent de la version utilisée ;\nil faut annoncer les hypothèses plutôt que mélanger les variantes.",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,
+        "critical_thinking": 3
+      }
+    },
+    {
+      "id": "A10",
+      "reference_answer": "Les mises successives sont b,2b,4b,...,2^k b. Après k pertes, la perte cumulée\nest b(2^k-1). La victoire suivante rapporte 2^k b en bénéfice brut sur cette\ndernière mise ; le bilan net du cycle est donc\n2^k b - b(2^k-1)=b. Le calcul suppose un paiement équitable à cote 1:1,\nsans frais ni limite de table.\n\nSi la probabilité de perdre chaque partie est r et les parties sont\nindépendantes, la probabilité de k pertes consécutives est r^k. Avec un capital\nC, la stratégie ne peut continuer si la perte cumulée dépasse C ; avec une\nlimite de mise L, elle s'arrête également lorsque 2^k b>L. La probabilité\nd'atteindre une séquence de pertes suffisante pour bloquer la stratégie est\npositive (typiquement r^m pour m pertes requises). Le joueur peut donc subir\nune perte importante, même si les petites séries gagnantes semblent fréquentes.\nLe capital requis croît exponentiellement et les gains ne sont pas garantis.\n\nUne martingale stochastique est un processus intégrable adapté (X_n,F_n)\nsatisfaisant E[X_{n+1}|F_n]=X_n. La stratégie de doublement n'est pas, par\nelle-même, la définition d'une martingale. Le problème de ruine du joueur\nétudie la probabilité d'atteindre une barrière de capital (souvent 0) avant\nune autre barrière, sous une dynamique probabiliste donnée. Pour une marche\naléatoire à pas +1 avec probabilité p et -1 avec q=1-p, les probabilités\nd'atteindre N avant 0 depuis i sont i/N si p=q, et\n[1-(q/p)^i]/[1-(q/p)^N] si p!=q. Il faut distinguer ce modèle de ruine\nclassique de la stratégie de mise doublée.",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,
+        "critical_thinking": 3
+      }
+    },
+    {
+      "id": "B01",
+      "reference_answer": "La log-vraisemblance est n log(lambda)-lambda sum X_i. L'équation du score\ndonne lambda_hat=n/sum X_i=1/Xbar. Comme sum X_i suit Gamma(n,taux lambda),\npour n>1, E[lambda_hat]=n lambda/(n-1), donc le biais vaut lambda/(n-1).\nPour n>2, Var(lambda_hat)=n² lambda²/[(n-1)²(n-2)].\nL'estimateur est consistant et asymptotiquement normal :\nsqrt(n)(lambda_hat-lambda) converge vers N(0,lambda²), l'information de\nFisher par observation étant 1/lambda². Les moments exacts n'existent pas\ntous aux petits n ; il faut signaler les conditions n>1 et n>2.",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,
+        "critical_thinking": 3
+      }
+    },
+    {
+      "id": "B02",
+      "reference_answer": "Une procédure I(X) est un intervalle de confiance à 95 % si, sous le modèle,\nP_theta(theta appartient à I(X)) est au moins 0,95 (ou égal à 0,95 selon la\ndéfinition). Le paramètre est fixe dans l'interprétation fréquentiste ; c'est\nl'intervalle aléatoire qui varie d'un échantillon à l'autre. Après observation,\non ne dit pas, dans cette interprétation, que le paramètre fixe a 95 % de\nprobabilité d'être dans cet intervalle.\n\nPour des observations i.i.d. de moyenne mu et variance finie sigma²,\nle TCL donne approximativement Xbar +/- 1,96 S/sqrt(n) pour un grand n.\nLa qualité de l'approximation dépend notamment de la taille d'échantillon,\ndes queues et de la dépendance éventuelle. Pour petit n sous normalité,\nl'intervalle t de Student est exact.",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,
+        "critical_thinking": 3
+      }
+    },
+    {
+      "id": "B03",
+      "reference_answer": "La p-valeur est, sous H0 et le modèle statistique, la probabilité d'obtenir\nune statistique de test au moins aussi extrême que celle observée, selon la\nrégion de rejet définie. Elle est calculée conditionnellement à H0 ; elle\nn'est pas P(H0 vraie | données). Une telle probabilité postérieure nécessiterait\nun modèle bayésien et des probabilités a priori.\n\nL'erreur de type I est le rejet de H0 lorsqu'elle est vraie ; son niveau est\ncontrôlé par alpha. L'erreur de type II est le non-rejet de H0 lorsqu'une\nalternative donnée est vraie ; sa probabilité est beta. La puissance vaut\n1-beta et dépend de l'alternative, de la taille d'effet, de la variance et\nde la taille d'échantillon. « Ne pas rejeter » ne signifie pas « accepter\ncomme vraie » H0.",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,
+        "critical_thinking": 3
+      }
+    },
+    {
+      "id": "B04",
+      "reference_answer": "À partir des n observations, on tire avec remise B échantillons de taille n\ndans la distribution empirique. On recalcule T_n* dans chaque réplication ;\nla distribution empirique des T_n* - T_n approxime la distribution d'erreur\net permet d'estimer erreur-type, biais ou intervalles.\n\nLe bootstrap suppose que la distribution empirique représente suffisamment\nla loi d'échantillonnage. Il peut échouer pour des statistiques non régulières\n(par exemple certains paramètres de bord ou la valeur maximale), pour des\ndonnées dépendantes si l'on rééchantillonne les observations indépendamment,\nou pour des queues très lourdes. Des variantes existent : bootstrap par blocs\npour séries temporelles, bootstrap paramétrique, subsampling ou méthodes\nspécifiques aux statistiques non régulières.",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,
+        "critical_thinking": 3
+      }
+    },
+    {
+      "id": "B05",
+      "reference_answer": "On partitionne les données d'entraînement en k plis. Pour chaque valeur\nd'hyperparamètre, on entraîne sur k-1 plis et évalue sur le pli restant,\nen répétant pour chaque pli ; on agrège les scores puis choisit le réglage.\nLe jeu de test final ne doit pas influencer le choix, sinon il devient une\ndonnée de sélection et son score est optimiste.\n\nEn validation croisée imbriquée, la boucle interne choisit les hyperparamètres\net la boucle externe estime la performance de toute la procédure de sélection.\nToutes les étapes apprises (standardisation, imputation, sélection de variables)\ndoivent être effectuées dans les plis d'entraînement correspondants pour éviter\nles fuites de données. Le découpage doit respecter la structure des données\n(groupes, temps, individus).",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,
+        "critical_thinking": 3
+      }
+    },
+    {
+      "id": "B06",
+      "reference_answer": "L1 (lasso) favorise des solutions parcimonieuses et peut mettre certains\ncoefficients exactement à zéro ; elle réalise donc une sélection de variables.\nL2 (ridge) contracte continûment les coefficients vers zéro sans généralement\nles annuler exactement. En présence de variables fortement corrélées, ridge\ntend à répartir l'effet entre elles, tandis que lasso peut en sélectionner\nune de manière instable. Elastic Net combine les deux.\n\nLambda contrôle le compromis biais-variance et doit être choisi sans utiliser\nle test final, par exemple par validation croisée. Les résultats dépendent\nde l'échelle des variables ; la standardisation doit être intégrée dans\nchaque pli d'entraînement. La pénalisation ne corrige pas automatiquement\nles biais de confusion ni les problèmes de causalité.",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,
+        "critical_thinking": 3
+      }
+    },
+    {
+      "id": "B07",
+      "reference_answer": "Un processus f~GP(m,k) signifie que tout vecteur fini\n(f(x_1),...,f(x_n)) suit une loi normale multivariée de moyenne m_X et\nde covariance K_XX définie par le noyau. Avec y=f(X)+epsilon,\nepsilon~N(0,sigma_n² I), la prédiction en X* a pour moyenne\nm_* + K_*X(K_XX+sigma_n²I)^(-1)(y-m_X)\net covariance\nK_** - K_*X(K_XX+sigma_n²I)^(-1)K_X*.\nLe noyau encode la régularité, l'échelle et les similarités supposées.\nLe modèle fournit une incertitude conditionnelle au modèle et aux hyperparamètres.\nLes limites incluent le coût cubique usuel en n, la sensibilité au noyau\net la possible mauvaise calibration sous mauvaise spécification.",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,
+        "critical_thinking": 3
+      }
+    },
+    {
+      "id": "B08",
+      "reference_answer": "Les observations temporelles sont souvent dépendantes ; la variance de la\nsomme comporte alors des covariances croisées. La stationnarité faible\nsignifie notamment moyenne constante, variance finie constante et covariance\nne dépendant que du retard. Elle ne suffit pas à elle seule à garantir un TCL.\nDes conditions de dépendance faible (par exemple certaines conditions de\nmélange) et de moments peuvent assurer un TCL avec variance asymptotique\nincluant la somme des autocovariances, appelée variance de long terme.\n\nPour un processus stationnaire suffisamment mélangeant et avec moments\nappropriés, sqrt(n)(Xbar-mu) peut converger vers une normale de variance\ngamma(0)+2 sum_{h>=1} gamma(h), si cette série converge. La forme exacte\ndes conditions dépend du théorème utilisé. Il faut vérifier stationnarité,\ndépendance et moments, plutôt que traiter les dates comme des observations\nindépendantes.",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,
+        "critical_thinking": 3
+      }
+    },
+    {
+      "id": "B09",
+      "reference_answer": "On sépare les données en un ensemble d'entraînement et un ensemble de\ncalibration. On ajuste un prédicteur sur le premier, calcule des scores\nde non-conformité sur le second, puis choisit le quantile empirique\napproprié (rang ceil((m+1)(1-alpha))) pour construire un intervalle\nautour de la prédiction. Pour une nouvelle observation échangeable avec\nles données de calibration, la couverture marginale est au moins\napproximativement 1-alpha, avec une correction de rang finie-échantillon.\n\nLa garantie est marginale sur les covariables et la réponse ; elle n'implique\npas une couverture conditionnelle exacte pour chaque x. La distribution\ndes scores peut varier avec x, entraînant sous-couverture dans certains\nsous-groupes. Des méthodes adaptatives existent, mais reposent sur des\ncompromis ou hypothèses supplémentaires.",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,
+        "critical_thinking": 3
+      }
+    },
+    {
+      "id": "B10",
+      "reference_answer": "Un mécanisme M est (epsilon,delta)-DP si pour tout couple de jeux voisins\nD,D' et tout événement mesurable S,\nP(M(D) dans S) <= exp(epsilon) P(M(D') dans S)+delta.\nLa définition borne l'effet de la présence ou absence d'un individu selon\nla relation de voisinage choisie. Pour une fonction de sensibilité L1\nDelta f, le mécanisme de Laplace ajoute à chaque sortie un bruit de loi\nLaplace(Delta f/epsilon) et satisfait epsilon-DP dans le cas standard.\n\nLa composition séquentielle dégrade le budget : des mécanismes successifs\nconsomment un budget global, avec des bornes avancées plus fines possibles.\nDP limite l'influence additionnelle d'un individu, mais ne supprime pas\nles informations déjà déductibles de données publiques ou de la population.\nLe choix de voisinage, de l'unité protégée, du budget et du mécanisme doit\nêtre explicite.",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,
+        "critical_thinking": 3
+      }
+    },
+    {
+      "id": "C01",
+      "reference_answer": "En population, si Cov(Z,u)=0 et Cov(Z,D)!=0, alors\nbeta=Cov(Z,Y)/Cov(Z,D) dans le modèle scalaire sans autres contrôles.\nL'estimateur IV simple est le rapport des covariances empiriques. Avec\ncontrôles et plusieurs instruments, on utilise les formulations 2SLS/GMM.\n\nLa pertinence exige que Z prédise D conditionnellement aux contrôles.\nL'exogénéité exige que Z soit non corrélé à l'erreur structurelle ; la\nrestriction d'exclusion signifie que Z n'affecte Y que par D dans le modèle.\nCes conditions sont substantielles et non entièrement testables. Un instrument\nfaible peut entraîner biais en échantillon fini, distributions non normales\net inférence conventionnelle peu fiable ; il faut examiner la force de la\npremière étape et envisager des méthodes robustes aux instruments faibles.",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,
+        "critical_thinking": 3
+      }
+    },
+    {
+      "id": "C02",
+      "reference_answer": "L'indépendance donne phi_Y(t)=phi_X(t) phi_epsilon(t). Si\nphi_epsilon(t) est connue et ne s'annule pas, on peut formellement écrire\nphi_X(t)=phi_Y(t)/phi_epsilon(t), puis inverser la transformée sous des\nconditions adéquates. En pratique phi_Y est estimée et la division peut\namplifier fortement le bruit lorsque |phi_epsilon(t)| est petit, notamment\naux hautes fréquences.\n\nLa déconvolution est donc souvent mal conditionnée. On peut régulariser\npar troncature fréquentielle, pénalisation, noyaux adaptés, méthodes\nbayésiennes ou hypothèses de régularité sur la densité. Le choix dépend\nde la décroissance de la fonction caractéristique du bruit (problèmes\nordinaires ou super-lisses) et de la classe de fonctions supposée pour X.",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,
+        "critical_thinking": 3
+      }
+    },
+    {
+      "id": "C03",
+      "reference_answer": "Dans un modèle idéal, les données k-space sont des échantillons de la\ntransformée de Fourier de l'image complexe : y=M F x+epsilon, où F est\nl'opérateur de Fourier et M le masque d'échantillonnage. Un échantillonnage\ncomplet permet une reconstruction par transformée inverse, sous les\nconventions d'acquisition. Un échantillonnage incomplet rend le problème\nsous-déterminé et provoque des artefacts d'aliasing.\n\nOn peut résoudre min_x ||M F x-y||² + lambda R(x), avec R une régularité\nde variation totale, une parcimonie dans une transformée, ou un a priori\nappris. Les méthodes compressed sensing exploitent la parcimonie et des\nconditions d'incohérence ; les réseaux appris exploitent des données mais\npeuvent introduire des biais ou halluciner des structures. Le bruit, les\nmouvements et les modèles multi-coils compliquent le modèle simple.",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,
+        "critical_thinking": 3
+      }
+    },
+    {
+      "id": "C04",
+      "reference_answer": "Le problème direct est régi par l'équation elliptique div(sigma grad u)=0\ndans le domaine, avec des conditions aux limites et des courants injectés.\nLe problème inverse cherche sigma à partir de mesures de potentiels ou de\nl'opérateur de Dirichlet-à-Neumann. Il est non linéaire et fortement mal\nposé : les mesures aux frontières contiennent une information limitée sur\nles variations internes, et les petites erreurs peuvent entraîner de grandes\nvariations de reconstruction.\n\nLes approches incluent régularisation de Tikhonov, variation totale,\nparamétrisation à faible dimension, méthodes bayésiennes et modèles appris.\nIl faut tenir compte de la géométrie, des électrodes, du bruit, du contact\nélectrode-tissu et du modèle physique. La validation doit utiliser des\nfantômes, simulations et, lorsque possible, données indépendantes ; une\nimage plausible ne suffit pas à prouver l'exactitude.",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,
+        "critical_thinking": 3
+      }
+    },
+    {
+      "id": "C05",
+      "reference_answer": "Le problème direct simule les ondes sismiques à partir d'un modèle de vitesse,\ndensité et éventuellement atténuation. L'inversion cherche un modèle m tel\nque les données simulées F(m) approchent les observations d, souvent en\nminimisant 1/2||F(m)-d||² plus une pénalité R(m). La full-waveform inversion\nutilise une grande partie de l'information de phase et d'amplitude.\n\nLe problème est non linéaire et non convexe, sensible au modèle initial,\nà la bande fréquentielle, au bruit et à la couverture des récepteurs.\nLa non-unicité et les minima locaux peuvent conduire à des modèles différents\nexpliquant les mêmes données. Les régularisations spatiales, contraintes\ngéologiques, stratégies multi-échelles et analyses d'incertitude aident,\nsans garantir une solution unique ou vraie.",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,
+        "critical_thinking": 3
+      }
+    },
+    {
+      "id": "C06",
+      "reference_answer": "Sous les hypothèses classiques, Cov(beta_hat)=sigma²(X'X)^(-1), si X'X\nest inversible. Un design D-optimal maximise det(X'X), ce qui minimise\nle volume de l'ellipsoïde de confiance (ou maximise l'information au sens\ndu déterminant). Un design A-optimal minimise trace((X'X)^(-1)), lié à\nla moyenne des variances des coefficients.\n\nLes critères peuvent conduire à des designs différents et dépendent du\nparamétrage, des contraintes et du modèle supposé. Un mauvais choix de\npoints peut rendre X'X mal conditionnée ou singulière. Il faut aussi\nconsidérer les coûts, la robustesse à la mauvaise spécification et\nl'objectif scientifique, pas seulement un critère algébrique.",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,
+        "critical_thinking": 3
+      }
+    },
+    {
+      "id": "C07",
+      "reference_answer": "Sur une variété ou un espace métrique, les opérations de soustraction,\nmoyenne arithmétique et interpolation euclidiennes peuvent ne pas respecter\nla géométrie ou les contraintes. La moyenne de Fréchet minimise\nE[d(X,m)^2] par rapport à m, où d est la distance intrinsèque ou choisie.\nSur la sphère, la moyenne euclidienne des vecteurs peut être proche de zéro\net ne pas représenter un point de la sphère ; une moyenne géodésique\npeut être plus appropriée.\n\nLes applications incluent orientations, formes, données médicales,\ntrajectoires et réseaux. L'existence, l'unicité et la stabilité de la\nmoyenne dépendent de la géométrie et de la distribution. Pour les graphes,\non doit aussi préciser la structure et la notion de distance ou de lissage.",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,
+        "critical_thinking": 3
+      }
+    },
+    {
+      "id": "C08",
+      "reference_answer": "EM alterne E-step, calcul de l'espérance conditionnelle de la log-vraisemblance\ncomplète sous les paramètres courants, et M-step, maximisation de cette\nquantité. Sous les conditions usuelles, chaque itération ne diminue pas\nla vraisemblance observée, mais n'assure pas un maximum global.\n\nStochastic EM, Monte Carlo EM ou generalized EM remplacent l'étape exacte\npar une approximation, un échantillonnage ou une augmentation seulement\npartielle de l'objectif. Ils peuvent réduire le coût ou traiter des modèles\ncomplexes. Le bruit Monte Carlo, les pas d'apprentissage et l'erreur\nd'optimisation doivent être contrôlés ; la monotonie exacte de la\nvraisemblance n'est plus automatiquement garantie. Les points fixes peuvent\nêtre des maxima locaux ou des points selle.",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,
+        "critical_thinking": 3
+      }
+    },
+    {
+      "id": "C09",
+      "reference_answer": "L'estimateur Monte Carlo standard est la moyenne des h(X_i), de variance\nVar(h(X))/n. Les variables antithétiques construisent des paires dépendantes,\npar exemple U et 1-U pour U uniforme ; la variance de la moyenne par paire\ndiminue si la covariance des deux contributions est négative. Une variable\nde contrôle C de moyenne connue utilise\nh(X)-a(C-E C), avec coefficient optimal a*=Cov(h,C)/Var(C), réduisant\nla variance si C est corrélée à h.\n\nLes gains ne sont pas automatiques : une covariance positive peut aggraver\nla variance antithétique ; une variable de contrôle mal corrélée ou un\ncoefficient estimé de façon instable peut être inefficace. Il faut calculer\nou estimer l'erreur-type en tenant compte de la dépendance introduite.",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,
+        "critical_thinking": 3
+      }
+    },
+    {
+      "id": "C10",
+      "reference_answer": "En apprentissage distribué, les données sont réparties sur plusieurs nœuds\npour accélérer ou répartir le calcul ; le cadre fédéré met l'accent sur\ndes données conservées localement chez des clients distincts. FedAvg\ninitialise un modèle global, effectue plusieurs étapes locales de SGD\nsur chaque client, puis agrège les paramètres ou mises à jour pondérés\npar les tailles de données.\n\nLes distributions non-IID créent de la dérive entre mises à jour locales\net peuvent ralentir ou dégrader la convergence. La communication peut\ndominer le coût ; compression, quantification et agrégation locale peuvent\naider. La fédération ne garantit pas la confidentialité : les gradients\npeuvent révéler des informations. Il faut ajouter des mécanismes adaptés,\npar exemple agrégation sécurisée et confidentialité différentielle, avec\nleurs coûts et compromis.",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,
+        "critical_thinking": 3
+      }
+    },
+    {
+      "id": "D01",
+      "reference_answer": "Un pas SGD est theta_{t+1}=theta_t-eta_t g_t, où g_t est un estimateur\ndu gradient de F. Si z_t suit la distribution cible et si l'échange\ndérivation/espérance est valide, g_t=grad ell(theta_t;z_t) est non biaisé\nconditionnellement au passé. Le gradient complet utilise tout le jeu\nd'entraînement, est souvent moins bruité mais plus coûteux par pas.\n\nLe taux d'apprentissage contrôle la taille des mises à jour. Trop grand,\nil peut provoquer divergence ou oscillations ; trop petit, convergence\nlente ou stagnation. Pour des objectifs convexes lisses, des hypothèses\nsur les gradients et des pas décroissants donnent des garanties classiques.\nEn deep learning non convexe, les garanties sont généralement stationnaires\nou dépendantes des hypothèses, pas une garantie de minimum global.",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,
+        "critical_thinking": 3
+      }
+    },
+    {
+      "id": "D02",
+      "reference_answer": "Un point stationnaire vérifie grad F=0. Un minimum local est inférieur\naux valeurs voisines ; un minimum global est inférieur à toutes les valeurs\ndu domaine. Un point selle est stationnaire mais n'est ni un minimum local\nni un maximum local. Pour F lisse avec gradient L-Lipschitz et F bornée\ninférieurement, une descente de gradient avec pas adapté peut garantir\nune décroissance et une petite norme de gradient en moyenne ou au moins\nun point presque stationnaire après suffisamment d'itérations.\n\nCela ne prouve pas un minimum global : les fonctions non convexes peuvent\navoir de nombreux points selles et minima locaux. Des hypothèses plus fortes\n(convexité, PL, géométrie particulière) sont nécessaires pour des garanties\nplus fortes. La qualité prédictive du modèle est aussi distincte de\nl'optimalité de l'objectif d'entraînement.",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,
+        "critical_thinking": 3
+      }
+    },
+    {
+      "id": "D03",
+      "reference_answer": "Une quantification uniforme mappe une valeur réelle vers un niveau discret,\npar exemple Q(x)=s*clip(round(x/s)+z). L'arrondi est constant par morceaux\net discontinu aux seuils ; sa dérivée est nulle presque partout ou\nnon définie aux seuils, ce qui bloque la rétropropagation naïve.\n\nLe STE utilise en rétropropagation un gradient proxy, souvent dQ/dx≈1\ndans une plage non saturée, parfois zéro hors plage. Cela permet\nl'optimisation conjointe avec quantification, mais le gradient transmis\nn'est pas le gradient exact de la fonction quantifiée. Il introduit un\nbiais d'optimisation et doit être évalué empiriquement. Les détails dépendent\nde la quantification, de l'échelle, du clipping et de la variante STE.",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,
+        "critical_thinking": 3
+      }
+    },
+    {
+      "id": "D04",
+      "reference_answer": "La différentiation symbolique manipule des expressions analytiques.\nLes différences finies approximent une dérivée par des quotients de\ndifférences et subissent un compromis entre erreur de troncature et\nannulation numérique. La différentiation automatique applique la règle\nde chaîne aux opérations élémentaires d'un programme et calcule les\ndérivées à la précision machine, à l'erreur d'arrondi près.\n\nLe mode direct propage les tangentes et est efficace pour peu d'entrées\net beaucoup de sorties. Le mode inverse propage les adjoints et est\nefficace pour beaucoup de paramètres et une sortie scalaire ; la\nrétropropagation est ce mode inverse. Les limites incluent mémoire du\ngraphe, opérations non différentiables, contrôle de flux/discontinuités,\nerreurs d'arrondi et gradients mal conditionnés. AD différencie le\nprogramme exécuté, pas nécessairement l'algorithme mathématique idéal.",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,
+        "critical_thinking": 3
+      }
+    },
+    {
+      "id": "D05",
+      "reference_answer": "Pour une fonction de perte L(eta,lambda), le profil est\nL_prof(eta)=inf_lambda L(eta,lambda), où lambda représente les paramètres\nde nuisance. Il mesure le meilleur ajustement possible pour chaque valeur\nfixée de eta. Un profil plat peut indiquer faible identifiabilité ou\ncompensation par les paramètres de nuisance ; un profil courbé peut\nindiquer une sensibilité locale.\n\nDans les réseaux profonds, l'optimisation interne est non convexe,\nnon unique et coûteuse. Le profil calculé numériquement peut dépendre\nde l'initialisation, du budget d'optimisation, des symétries et de la\nrégularisation. Il ne fournit pas automatiquement un intervalle de\nconfiance statistique ; il faut une théorie ou une procédure de calibration\nappropriée et distinguer incertitude statistique et incertitude d'optimisation.",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,
+        "critical_thinking": 3
+      }
+    },
+    {
+      "id": "D06",
+      "reference_answer": "LoRA gèle le poids pré-entraîné W et représente sa mise à jour par\nDelta W = B A, où A et B ont un rang r faible, souvent avec un facteur\nd'échelle alpha/r. On entraîne A et B plutôt que tous les éléments de W.\nLe nombre de paramètres entraînables passe de d_out*d_in à environ\nr(d_out+d_in), si r est petit.\n\nCela réduit mémoire d'optimiseur et coût d'entraînement, tout en conservant\nles poids de base. Le fine-tuning complet peut être plus flexible mais\ncoûte davantage. Les limites : le rang choisi peut être insuffisant,\nle choix des couches/modules compte, l'adaptation reste dépendante des\ndonnées et peut surapprendre ou dégrader des capacités. LoRA ne fournit\npas à lui seul de connaissances documentaires actualisées comme le ferait\nun système RAG.",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,
+        "critical_thinking": 3
+      }
+    },
+    {
+      "id": "D07",
+      "reference_answer": "L'étudiant est entraîné à imiter les sorties de l'enseignant. Les logits\nsont divisés par une température T puis convertis en distributions\nsoftmax ; une température plus élevée adoucit la distribution et expose\ndes relations entre classes. Une perte courante combine\nalpha*T²*KL(p_teacher^T || p_student^T) et\n(1-alpha)*cross-entropy(y,p_student), avec conventions possibles sur\nl'orientation de KL et les facteurs.\n\nLa distillation peut réduire taille, latence et coût d'inférence, et\ntransférer des comportements ou des connaissances du professeur. Elle\nne garantit pas que l'étudiant reproduise toutes les capacités ; elle\npeut transférer les erreurs, dépend de la couverture des données et\nnécessite un protocole d'évaluation indépendant.",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,
+        "critical_thinking": 3
+      }
+    },
+    {
+      "id": "D08",
+      "reference_answer": "Un pipeline RAG découpe les documents, calcule des représentations,\nindexe les passages, récupère les éléments pertinents à la requête,\npuis les insère dans le contexte du générateur qui formule une réponse.\nLe modèle de base n'a pas nécessairement ses poids modifiés : les\nconnaissances sont apportées au moment de l'inférence par le contexte.\nLoRA, au contraire, apprend des paramètres d'adaptation qui modifient\nle comportement du modèle.\n\nLes erreurs possibles incluent documents absents ou obsolètes, découpage\ninadapté, embeddings ou recherche qui récupèrent de mauvais passages,\ncontexte trop long/tronqué, citations non fidèles et génération qui\nignore ou interprète mal les sources. RAG ne garantit pas automatiquement\nla vérité ; il faut évaluer retrieval et génération séparément.",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,
+        "critical_thinking": 3
+      }
+    },
+    {
+      "id": "D09",
+      "reference_answer": "En stockage brut, 0,6 milliard de paramètres occupent environ\n0,6e9*4 = 2,4 milliards d'octets en FP32, 0,6 milliard d'octets en INT8\net 0,3 milliard d'octets en INT4, hors échelles, zéros, métadonnées,\nalignement et autres mémoires. Cela correspond environ à 2,4 GB,\n0,6 GB et 0,3 GB décimaux.\n\nLa quantification réduit le stockage et souvent le trafic mémoire, ce\nqui peut accélérer l'inférence si le matériel et les kernels la prennent\nen charge. Elle peut dégrader la précision, surtout en faible bit,\net nécessite calibration, choix de groupes/échelles et gestion des\nactivations ou accumulations. La mémoire totale inclut aussi activations,\ncache KV, buffers et runtime ; elle ne se déduit pas seulement des poids.",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,
+        "critical_thinking": 3
+      }
+    },
+    {
+      "id": "D10",
+      "reference_answer": "Pour une perte L et un estimateur delta, le risque est\nR(theta,delta)=E_theta[L(theta,delta(X))]. Le risque maximal est\nsup_{theta dans Theta} R(theta,delta), et le risque minimax est\ninf_delta sup_{theta dans Theta} R(theta,delta). Un taux minimax décrit\nl'ordre asymptotique optimal de ce risque lorsque la taille d'échantillon\naugmente, à constantes près.\n\nUn estimateur adaptatif atteint, sans connaître la régularité réelle,\ndes taux proches des taux optimaux qu'un oracle connaissant la classe\nou le paramètre de régularité aurait obtenus. L'adaptation peut nécessiter\nune pénalité logarithmique, une constante plus grande ou être impossible\nsur certaines classes simultanément. Les résultats dépendent du modèle,\nde la perte, de la collection de classes et de la notion d'adaptation.",
+      "evaluation": {
+        "accuracy": 5,
+        "reasoning": 5,
+        "assumptions": 4,
+        "interpretation": 3,
+        "critical_thinking": 3
+      }
+    }
+  ]
+}

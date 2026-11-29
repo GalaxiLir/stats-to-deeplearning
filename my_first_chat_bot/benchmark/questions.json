@@ -94,3 +94,412 @@
       "id": "A07",
       "module": "A",
       "topic": "Théorème de l'application continue",
+      "level": 2,
+      "competency": "Modes de convergence",
+      "tags": [
+        "convergence",
+        "Slutsky"
+      ],
+      "question": "Énoncer le théorème de l'application continue pour la convergence presque sûre,\nla convergence en probabilité et la convergence en loi. Pour chaque mode,\nindiquer les hypothèses sur une fonction g et donner un contre-exemple ou une\nmise en garde montrant pourquoi il ne faut pas confondre ces trois résultats."
+    },
+    {
+      "id": "A08",
+      "module": "A",
+      "topic": "Méthode delta",
+      "level": 2,
+      "competency": "Asymptotique",
+      "tags": [
+        "asymptotique",
+        "delta"
+      ],
+      "question": "Soit sqrt(n)(T_n-theta) qui converge en loi vers N(0,V), et g différentiable\nau voisinage de theta. Énoncer la méthode delta et donner la limite de\nsqrt(n)(g(T_n)-g(theta)). Que se passe-t-il si g'(theta)=0 ? Illustrer\navec g(x)=x² en theta=0."
+    },
+    {
+      "id": "A09",
+      "module": "A",
+      "topic": "Inégalités de concentration",
+      "level": 3,
+      "competency": "Concentration des mesures",
+      "tags": [
+        "Hoeffding",
+        "Bernstein"
+      ],
+      "question": "Énoncer l'inégalité de Hoeffding pour des variables indépendantes bornées\nX_i dans [a_i,b_i]. En déduire une borne pour la moyenne empirique de n\nvariables i.i.d. dans [0,1]. Comparer qualitativement avec une borne de\nBernstein et préciser les informations supplémentaires requises."
+    },
+    {
+      "id": "A10",
+      "module": "A",
+      "topic": "Martingale de mise, ruine du joueur et martingales stochastiques",
+      "level": 3,
+      "competency": "Processus stochastiques et risque de ruine",
+      "tags": [
+        "martingale",
+        "ruine du joueur",
+        "gestion du risque"
+      ],
+      "question": "Un joueur mise b euros sur un jeu à gain/perte équilibré en paiement : une\nvictoire rapporte le montant misé, une défaite le fait perdre. Après chaque\ndéfaite, il double sa mise ; après une victoire, il s'arrête et récupère ses\npertes plus un bénéfice net b.\n1) Montrer le bénéfice net après k pertes suivies d'une victoire.\n2) Calculer la probabilité d'enchaîner k pertes si les parties sont indépendantes\net la probabilité de perte vaut r.\n3) Expliquer pourquoi la stratégie ne garantit pas un bénéfice avec un capital\net des mises maximales finis.\n4) Distinguer cette stratégie de la notion mathématique de martingale\n(E[X_{n+1}|F_n]=X_n).\n5) Discuter le lien avec le problème de ruine du joueur."
+    },
+    {
+      "id": "B01",
+      "module": "B",
+      "topic": "Maximum de vraisemblance et biais fini",
+      "level": 2,
+      "competency": "Estimation paramétrique",
+      "tags": [
+        "MLE",
+        "biais",
+        "consistance"
+      ],
+      "question": "Pour X_1,...,X_n i.i.d. suivant une loi exponentielle de densité\nf(x;lambda)=lambda exp(-lambda x), x>=0, lambda>0, déterminer l'estimateur\ndu maximum de vraisemblance de lambda. Calculer son biais et sa variance,\npuis discuter sa consistance et son asymptotique."
+    },
+    {
+      "id": "B02",
+      "module": "B",
+      "topic": "Intervalles de confiance et couverture",
+      "level": 2,
+      "competency": "Inférence fréquentiste",
+      "tags": [
+        "couverture",
+        "TCL"
+      ],
+      "question": "Définir un intervalle de confiance fréquentiste à 95 %. Distinguer couverture\nde probabilité conditionnelle que le paramètre fixe soit dans l'intervalle\nobservé. Donner une construction asymptotique pour la moyenne d'un échantillon\ni.i.d. de variance finie inconnue."
+    },
+    {
+      "id": "B03",
+      "module": "B",
+      "topic": "Tests d'hypothèses et p-valeur",
+      "level": 2,
+      "competency": "Tests statistiques",
+      "tags": [
+        "p-value",
+        "puissance"
+      ],
+      "question": "Définir la p-valeur d'un test et expliquer pourquoi elle n'est ni la probabilité\nque H0 soit vraie, ni la probabilité que le résultat soit dû au hasard.\nDistinguer erreur de type I, erreur de type II et puissance."
+    },
+    {
+      "id": "B04",
+      "module": "B",
+      "topic": "Bootstrap et validité",
+      "level": 2,
+      "competency": "Rééchantillonnage",
+      "tags": [
+        "bootstrap",
+        "incertitude"
+      ],
+      "question": "Décrire le bootstrap non paramétrique pour estimer l'incertitude d'une\nstatistique T_n. Donner les étapes, deux usages possibles et deux situations\noù le bootstrap naïf peut échouer ou nécessiter une adaptation."
+    },
+    {
+      "id": "B05",
+      "module": "B",
+      "topic": "Validation croisée et sélection de modèles",
+      "level": 2,
+      "competency": "Évaluation prédictive",
+      "tags": [
+        "cross-validation",
+        "fuite de données"
+      ],
+      "question": "Décrire une validation croisée k-fold pour sélectionner un hyperparamètre.\nExpliquer pourquoi le jeu de test final doit rester indépendant de cette\nsélection et comment une validation croisée imbriquée réduit le biais\nd'optimisme de l'évaluation."
+    },
+    {
+      "id": "B06",
+      "module": "B",
+      "topic": "Régularisation L1 et L2",
+      "level": 2,
+      "competency": "Apprentissage statistique",
+      "tags": [
+        "lasso",
+        "ridge"
+      ],
+      "question": "Comparer les pénalités L1 et L2 dans une régression linéaire :\nmin_beta ||y-X beta||² + lambda ||beta||_1 ou\nmin_beta ||y-X beta||² + lambda ||beta||²_2.\nDiscuter leurs effets sur les coefficients, la sélection de variables,\nla colinéarité et le choix de lambda."
+    },
+    {
+      "id": "B07",
+      "module": "B",
+      "topic": "Processus gaussiens",
+      "level": 3,
+      "competency": "Modélisation probabiliste",
+      "tags": [
+        "Gaussian process",
+        "noyau"
+      ],
+      "question": "Définir un processus gaussien par sa fonction moyenne m(x) et son noyau\nk(x,x'). Pour une régression gaussienne avec bruit homoscédastique,\ndonner la moyenne et la covariance prédictives aux points de test.\nExpliquer le rôle du noyau et les limites du modèle."
+    },
+    {
+      "id": "B08",
+      "module": "B",
+      "topic": "Convergence des séries temporelles et dépendance",
+      "level": 3,
+      "competency": "Probabilités et séries temporelles",
+      "tags": [
+        "séries temporelles",
+        "TCL"
+      ],
+      "question": "Pourquoi les hypothèses i.i.d. du TCL classique ne sont-elles généralement\npas adaptées à une série temporelle ? Définir qualitativement stationnarité\net dépendance faible, puis donner un exemple de condition sous laquelle\nune moyenne empirique peut satisfaire un TCL."
+    },
+    {
+      "id": "B09",
+      "module": "B",
+      "topic": "Inférence conforme",
+      "level": 3,
+      "competency": "Garanties de couverture",
+      "tags": [
+        "conformal prediction",
+        "échangeabilité"
+      ],
+      "question": "Décrire le principe de l'inférence conforme split-conformal en régression.\nÉnoncer sa garantie marginale sous échangeabilité et expliquer pourquoi\nelle ne garantit pas automatiquement une couverture conditionnelle pour\nchaque valeur des covariables."
+    },
+    {
+      "id": "B10",
+      "module": "B",
+      "topic": "Confidentialité différentielle",
+      "level": 3,
+      "competency": "Statistique et protection des données",
+      "tags": [
+        "differential privacy",
+        "composition"
+      ],
+      "question": "Définir la confidentialité différentielle (epsilon,delta) via deux jeux\nde données voisins. Expliquer le rôle de la sensibilité, du mécanisme de\nLaplace et de la composition. Pourquoi la confidentialité différentielle\nne signifie-t-elle pas qu'aucune information individuelle n'est révélée ?"
+    },
+    {
+      "id": "C01",
+      "module": "C",
+      "topic": "Régression instrumentale",
+      "level": 3,
+      "competency": "Inférence causale",
+      "tags": [
+        "IV",
+        "2SLS",
+        "causalité"
+      ],
+      "question": "Dans le modèle Y=beta D+u, D est endogène : Cov(D,u) != 0. Présenter\nl'estimateur des variables instrumentales avec un instrument Z, et énoncer\nles principales conditions de pertinence et d'exclusion/exogénéité.\nExpliquer le biais possible d'un instrument faible."
+    },
+    {
+      "id": "C02",
+      "module": "C",
+      "topic": "Déconvolution",
+      "level": 3,
+      "competency": "Problèmes inverses",
+      "tags": [
+        "inverse problem",
+        "fonction caractéristique"
+      ],
+      "question": "On observe Y=X+epsilon, où X est une variable latente et epsilon un bruit\nindépendant de X, de loi connue. Expliquer comment la fonction caractéristique\npeut être utilisée pour retrouver la loi de X. Pourquoi le problème est-il\nsouvent mal posé et quelles régularisations peut-on envisager ?"
+    },
+    {
+      "id": "C03",
+      "module": "C",
+      "topic": "IRM et reconstruction d'image",
+      "level": 3,
+      "competency": "Imagerie médicale",
+      "tags": [
+        "MRI",
+        "reconstruction"
+      ],
+      "question": "Formuler schématiquement l'acquisition IRM comme un problème inverse reliant\nune image spatiale à des mesures dans l'espace k. Expliquer le rôle de la\ntransformée de Fourier, les effets d'un échantillonnage incomplet et deux\napproches de reconstruction régularisée."
+    },
+    {
+      "id": "C04",
+      "module": "C",
+      "topic": "Tomographie par impédance électrique (EIT)",
+      "level": 3,
+      "competency": "Problèmes inverses non linéaires",
+      "tags": [
+        "EIT",
+        "conductivité"
+      ],
+      "question": "Décrire le problème direct et le problème inverse en EIT. Pourquoi la\nreconstruction de la conductivité interne à partir de mesures de potentiel\naux électrodes est-elle difficile ? Citer des régularisations et des enjeux\nde validation."
+    },
+    {
+      "id": "C05",
+      "module": "C",
+      "topic": "Inversion sismique",
+      "level": 3,
+      "competency": "Imagerie géophysique",
+      "tags": [
+        "sismologie",
+        "FWI"
+      ],
+      "question": "Expliquer le principe de l'inversion sismique : données observées, paramètres\ndu sous-sol, opérateur de propagation et fonction objectif. Distinguer\nproblème direct et inverse, puis discuter non-unicité, minima locaux et\nrégularisation."
+    },
+    {
+      "id": "C06",
+      "module": "C",
+      "topic": "Planification optimale d'expériences",
+      "level": 2,
+      "competency": "Design expérimental",
+      "tags": [
+        "optimal design",
+        "Fisher information"
+      ],
+      "question": "Dans un modèle linéaire y=X beta+epsilon avec erreurs homoscédastiques,\nexpliquer les critères de design D-optimal et A-optimal. Comment le choix\ndes points expérimentaux affecte-t-il la précision des estimations ?"
+    },
+    {
+      "id": "C07",
+      "module": "C",
+      "topic": "Données non euclidiennes et géométrie",
+      "level": 3,
+      "competency": "Statistique géométrique",
+      "tags": [
+        "Fréchet mean",
+        "géométrie"
+      ],
+      "question": "Pourquoi les méthodes statistiques conçues pour des vecteurs euclidiens\npeuvent-elles être inadaptées à des données sur une sphère, une variété\nou un graphe ? Définir qualitativement une moyenne de Fréchet et donner\nun exemple d'application."
+    },
+    {
+      "id": "C08",
+      "module": "C",
+      "topic": "Algorithmes EM bruités ou non différentiables",
+      "level": 3,
+      "competency": "Optimisation statistique",
+      "tags": [
+        "EM",
+        "Monte Carlo"
+      ],
+      "question": "Rappeler l'idée de l'algorithme EM pour données complètes/incomplètes.\nPourquoi les versions stochastiques ou généralisées peuvent-elles être utiles\nlorsque l'espérance conditionnelle ou la maximisation exacte est coûteuse ?\nDiscuter les précautions de convergence."
+    },
+    {
+      "id": "C09",
+      "module": "C",
+      "topic": "Réduction de variance en simulation",
+      "level": 2,
+      "competency": "Simulation Monte Carlo",
+      "tags": [
+        "Monte Carlo",
+        "variance reduction"
+      ],
+      "question": "On veut estimer mu=E[h(X)] par Monte Carlo. Décrire les nombres aléatoires\nantithétiques et les variables de contrôle. Donner les conditions sous\nlesquelles chaque méthode réduit la variance et les pièges possibles."
+    },
+    {
+      "id": "C10",
+      "module": "C",
+      "topic": "Données fédérées et apprentissage distribué",
+      "level": 3,
+      "competency": "Apprentissage distribué",
+      "tags": [
+        "federated learning",
+        "FedAvg"
+      ],
+      "question": "Distinguer apprentissage distribué et apprentissage fédéré. Décrire\nFederated Averaging (FedAvg), puis discuter trois difficultés statistiques\nou algorithmiques : données non-IID, communication et confidentialité."
+    },
+    {
+      "id": "D01",
+      "module": "D",
+      "topic": "Descente de gradient stochastique",
+      "level": 2,
+      "competency": "Optimisation",
+      "tags": [
+        "SGD",
+        "optimisation"
+      ],
+      "question": "Définir SGD pour minimiser F(theta)=E_z[ell(theta;z)]. Sous quelles\nconditions le gradient stochastique est-il non biaisé ? Comparer\nqualitativement SGD à gradient complet et expliquer l'effet du taux\nd'apprentissage."
+    },
+    {
+      "id": "D02",
+      "module": "D",
+      "topic": "Optimisation non convexe et points stationnaires",
+      "level": 3,
+      "competency": "Analyse de l'optimisation",
+      "tags": [
+        "non-convexité",
+        "stationnarité"
+      ],
+      "question": "Pour une fonction différentiable non convexe F, distinguer minimum global,\nminimum local, point selle et point stationnaire. Que peut garantir une\nméthode de gradient sous des hypothèses de lissité et de borne inférieure ?\nPourquoi une petite norme du gradient ne suffit-elle pas à établir\nl'optimalité globale ?"
+    },
+    {
+      "id": "D03",
+      "module": "D",
+      "topic": "Quantification et Straight-Through Estimator",
+      "level": 3,
+      "competency": "Apprentissage à précision réduite",
+      "tags": [
+        "quantization",
+        "STE"
+      ],
+      "question": "Expliquer la quantification uniforme d'un poids ou d'une activation.\nPourquoi l'arrondi est-il non différentiable ? Décrire le Straight-Through\nEstimator (STE) et expliquer pourquoi son gradient est un substitut\nbiaisé plutôt qu'un gradient exact."
+    },
+    {
+      "id": "D04",
+      "module": "D",
+      "topic": "Différentiation automatique",
+      "level": 3,
+      "competency": "Calcul différentiel numérique",
+      "tags": [
+        "automatic differentiation",
+        "backpropagation"
+      ],
+      "question": "Distinguer différentiation symbolique, différences finies et différentiation\nautomatique. Expliquer le mode direct et le mode inverse, puis pourquoi\nla rétropropagation est une application du mode inverse. Citer deux limites\nou sources d'erreur pratiques."
+    },
+    {
+      "id": "D05",
+      "module": "D",
+      "topic": "Profils de fonctions optimisées en réseaux profonds",
+      "level": 3,
+      "competency": "Analyse des paysages de perte",
+      "tags": [
+        "profile likelihood",
+        "deep learning"
+      ],
+      "question": "Définir qualitativement un profil de fonction optimisée (profile objective)\npour un paramètre d'intérêt eta, en minimisant les autres paramètres.\nPourquoi le profil peut-il être utile pour étudier l'identifiabilité ou\nl'incertitude dans un réseau profond ? Quelles difficultés rendent son\ninterprétation délicate ?"
+    },
+    {
+      "id": "D06",
+      "module": "D",
+      "topic": "LoRA et adaptation de modèles",
+      "level": 2,
+      "competency": "Adaptation paramétrique",
+      "tags": [
+        "LoRA",
+        "fine-tuning"
+      ],
+      "question": "Décrire le principe de LoRA pour adapter un poids W d'un réseau pré-entraîné.\nPourquoi la mise à jour de faible rang réduit-elle le nombre de paramètres\nentraînables ? Comparer brièvement LoRA à un fine-tuning complet et signaler\ndeux limites."
+    },
+    {
+      "id": "D07",
+      "module": "D",
+      "topic": "Distillation de connaissances",
+      "level": 2,
+      "competency": "Compression de modèles",
+      "tags": [
+        "distillation",
+        "compression"
+      ],
+      "question": "Décrire la distillation d'un grand modèle enseignant vers un modèle étudiant.\nExpliquer le rôle des logits à température T et de la combinaison possible\nentre perte de distillation et perte supervisée. Donner deux avantages\net deux limites."
+    },
+    {
+      "id": "D08",
+      "module": "D",
+      "topic": "RAG et connaissances externes",
+      "level": 2,
+      "competency": "Systèmes augmentés par récupération",
+      "tags": [
+        "RAG",
+        "retrieval"
+      ],
+      "question": "Décrire le pipeline Retrieval-Augmented Generation : préparation des\ndocuments, indexation, récupération, construction du contexte et génération.\nDistinguer ce que RAG modifie de ce que modifie un fine-tuning LoRA.\nCiter trois sources d'erreur possibles dans un système RAG."
+    },
+    {
+      "id": "D09",
+      "module": "D",
+      "topic": "Quantification INT8/INT4 et compromis",
+      "level": 2,
+      "competency": "Efficacité d'inférence",
+      "tags": [
+        "quantization",
+        "memory"
+      ],
+      "question": "Expliquer comment la quantification des poids en INT8 ou INT4 peut réduire\nla mémoire d'un modèle. Estimer la mémoire brute des poids pour un modèle\nde 0,6 milliard de paramètres en FP32, INT8 et INT4, en unités décimales.\nCiter les coûts ou pertes possibles."
+    },
+    {
+      "id": "D10",
+      "module": "D",
+      "topic": "Optimalité minimax et adaptativité",
+      "level": 3,
+      "competency": "Théorie statistique et apprentissage",
+      "tags": [
+        "minimax",
+        "adaptativité"
+      ],
+      "question": "Définir le risque maximal et le risque minimax pour une classe de paramètres\nTheta. Expliquer qualitativement ce qu'est un taux minimax et ce que signifie\nl'adaptativité d'un estimateur à plusieurs régularités inconnues. Pourquoi\nune procédure adaptative peut-elle payer un coût par rapport à un oracle ?"
+    }
+  ]
+}
